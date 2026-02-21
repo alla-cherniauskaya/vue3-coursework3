@@ -24,9 +24,12 @@
 <script>
  import {defineComponent, computed, ref} from 'vue'
  import {useRouter} from 'vue-router'
+ import {useFetch} from '../services/useFetch'
+
  export default defineComponent({
     setup() {
       const router = useRouter()
+      const {addData} = useFetch()
       const title = ref('')
       const date = ref(null)
       const description = ref('')
@@ -34,12 +37,18 @@
         return !!title.value.length && !!date.value && !!description.value.length
       })
       
-      const submitForm = () => {
-        if (isFormValid) {
+      const submitForm = async () => {
+        if (isFormValid.value) {
+          await addData({
+            title: title.value,
+            date: date.value,
+            description: description.value,
+            status: 'active'
+          })
           router.push('/')
         }
       }
-      
+   
       return {
         title, date, description,
         isFormValid,
