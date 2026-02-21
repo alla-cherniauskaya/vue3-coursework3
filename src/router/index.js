@@ -1,25 +1,34 @@
 import { createRouter, createWebHistory } from 'vue-router'
-import HomeView from '../views/HomeView.vue'
+import TasksView from '../views/Tasks.vue'
+import TaskView from '../views/Task.vue'
+import NewTask from '../views/New.vue'
 
-const routes = [
+const routes = [  
   {
     path: '/',
-    name: 'home',
-    component: HomeView
+    name: 'tasks',
+    component: TasksView
   },
   {
-    path: '/about',
-    name: 'about',
-    // route level code-splitting
-    // this generates a separate chunk (about.[hash].js) for this route
-    // which is lazy-loaded when the route is visited.
-    component: () => import(/* webpackChunkName: "about" */ '../views/AboutView.vue')
-  }
+    path: '/task',
+    name: 'task',
+    component: () => import('../views/Task.vue'),
+    children: [
+      {path: ':taskId?', component: TaskView, props: true}
+    ]
+  },
+  {
+    path: '/new-task',
+    name: 'newTask',
+    component: NewTask,
+  },
 ]
 
 const router = createRouter({
   history: createWebHistory(process.env.BASE_URL),
-  routes
+  routes,
+  linkActiveClass: 'active',
+  linkExactActiveClass: 'active',
 })
 
 export default router
