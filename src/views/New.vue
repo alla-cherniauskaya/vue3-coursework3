@@ -24,7 +24,7 @@
 <script>
  import {defineComponent, computed, ref} from 'vue'
  import {useRouter} from 'vue-router'
- import {useFetch} from '../services/useFetch'
+ import useFetch from '../services/useFetch'
 
  export default defineComponent({
     setup() {
@@ -43,7 +43,7 @@
             title: title.value,
             date: date.value,
             description: description.value,
-            status: 'active'
+            status: 'cancelled'
           })
           router.push('/')
         }
